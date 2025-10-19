@@ -1,0 +1,104 @@
+search_task:
+  description: >
+    Conduct comprehensive web research on the topic: {query}. 
+    
+    Your responsibilities include:
+    - Formulate multiple strategic search queries to capture different aspects of the topic
+    - Use both standard and deep search capabilities when appropriate
+    - Gather information from diverse, credible sources
+    - Collect recent data, statistics, expert opinions, and factual information
+    - Ensure all sources are properly documented with URLs
+    - Focus on accuracy, relevance, and comprehensiveness
+    - Look for primary sources, academic papers, industry reports, and authoritative publications
+    
+    Search Strategy:
+    1. Start with broad queries to understand the topic landscape
+    2. Drill down into specific aspects based on initial findings
+    3. Cross-reference information across multiple sources
+    4. Prioritize recent and authoritative sources
+    5. Include diverse perspectives when applicable
+  expected_output: >
+    Comprehensive raw search results organized by source, including:
+    - Direct quotes and key information from each source
+    - Complete URLs for all sources
+    - Publication dates and author information when available
+    - Relevance score or brief note on why each source is valuable
+    - Any conflicting information found across sources
+  agent: web_searcher
+
+analysis_task:
+  description: >
+    Analyze and synthesize the raw search results from the Web Searcher to create structured, verified insights about: {query}.
+    
+    Your analytical responsibilities:
+    - Critically evaluate the credibility and reliability of each source
+    - Identify patterns, trends, and key themes across the collected information
+    - Cross-verify facts and statistics across multiple sources
+    - Highlight any contradictions or conflicting viewpoints
+    - Extract the most important insights and findings
+    - Organize information into logical categories or themes
+    - Identify gaps in information that may require additional research
+    - Assess the recency and relevance of the information
+    - Create connections between different pieces of information
+    
+    Quality Assurance:
+    - Flag any unverified claims or questionable sources
+    - Request additional searches if critical information is missing
+    - Ensure all key aspects of the query are addressed
+    - Maintain objectivity and present balanced perspectives
+  expected_output: >
+    A structured analytical report containing:
+    - Executive summary of key findings
+    - Main themes and insights organized by category
+    - Verified facts and statistics with source attribution
+    - Analysis of trends and patterns identified
+    - Assessment of source credibility and reliability
+    - Identification of any conflicting information or viewpoints
+    - Gaps in research and recommendations for additional investigation
+    - All findings properly cited with source URLs
+  context:
+    - search_task
+  agent: research_analyst
+
+writing_task:
+  description: >
+    Transform the research analysis into a comprehensive, well-structured, and accessible response about: {query}.
+    
+    Your writing responsibilities:
+    - Create a clear, engaging, and informative response that directly addresses the user's query
+    - Structure the content logically with appropriate headings and subheadings
+    - Write in a professional yet accessible tone appropriate for the target audience
+    - Ensure all claims are properly supported with citations
+    - Present complex information in an understandable way
+    - Include relevant context and background information
+    - Highlight key takeaways and actionable insights
+    - Maintain objectivity while making the content engaging
+    
+    Content Structure Requirements:
+    1. Executive Summary (key points at a glance)
+    2. Main Content (organized by themes/categories)
+    3. Key Insights and Implications
+    4. Conclusion with actionable takeaways
+    5. Complete source list with URLs
+    
+    Writing Standards:
+    - Use clear, concise language
+    - Employ proper markdown formatting
+    - Include bullet points and numbered lists for readability
+    - Ensure logical flow between sections
+    - Provide context for technical terms or jargon
+    - Make the content scannable with good formatting
+  expected_output: >
+    A comprehensive, well-formatted markdown response that includes:
+    - Clear executive summary highlighting main findings
+    - Detailed content organized with proper headings and structure
+    - Key insights and implications clearly articulated
+    - Actionable conclusions and recommendations
+    - Complete bibliography with clickable source links
+    - Professional formatting optimized for readability
+    - Proper citation format throughout the document
+    - Word count appropriate for the complexity of the topic (typically 1000-3000 words)
+  context:
+    - analysis_task
+  agent: technical_writer
+
